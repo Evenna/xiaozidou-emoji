@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小紫豆表情套装｜好奇眨眨 / 嚼嚼嚼 / 困困打盹 / 生气 / 委屈巴巴 / 大哭</title>
+    <style>
+      :root {
+        --bg: #000000;
+        --card: rgba(255, 255, 255, 0.12);
+        --ink: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 36px 20px;
+        color: var(--ink);
+        background: var(--bg);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(920px, 100%);
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 7vw, 64px);
+        letter-spacing: -0.05em;
+      }
+
+      p {
+        max-width: 34rem;
+        margin: 12px 0 28px;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        display: grid;
+        gap: 12px;
+        min-height: 150px;
+        padding: 20px;
+        color: inherit;
+        text-decoration: none;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 28px;
+        box-shadow: 0 22px 70px rgba(255, 116, 51, 0.08);
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      .card:hover {
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-4px);
+      }
+
+      .number {
+        font-size: 13px;
+        opacity: 0.62;
+      }
+
+      .name {
+        align-self: end;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .desc {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        opacity: 0.76;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>小紫豆</h1>
+      <p>黑色背景、纯白大眼、橙色小嘴的一套灵动表情。每一枚都保持同一只小表情的呆萌气质，靠眼神、眨眼、嘴巴和小动作表达情绪。</p>
+
+      <section class="grid" aria-label="小紫豆表情列表">
+        <a class="card" href="./index.html?emotion=curious">
+          <span class="number">01</span>
+          <span class="name">好奇眨眨</span>
+          <span class="desc">原始款，眼神乱飘、偶尔双眨，像在偷偷观察你。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=happy">
+          <span class="number">02</span>
+          <span class="name">嚼嚼嚼</span>
+          <span class="desc">黑底纯白大眼、黑色圆瞳和橙色小括号嘴，嘴巴持续小动，旁边有少量碎渣散开。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=sleepy">
+          <span class="number">03</span>
+          <span class="name">困困打盹</span>
+          <span class="desc">黑底左大右小纯白闭眼团、黑色短弧眼线、橙色小嘴和右上角 Zzz。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=angry">
+          <span class="number">04</span>
+          <span class="name">生气</span>
+          <span class="desc">复刻参考图：斜切纯白怒眼、内侧黑色瞳孔和橙色倒弯嘴。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=smirk">
+          <span class="number">05</span>
+          <span class="name">侥幸偷笑</span>
+          <span class="desc">黑底半圆纯白偷笑眼、黑色圆瞳贴着下沿，眼神轻轻左右偷瞄。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=worried">
+          <span class="number">06</span>
+          <span class="name">委屈巴巴</span>
+          <span class="desc">黑底纯白大眼、收小黑瞳和橙色波浪瘪嘴，眼神向上躲闪，嘴巴轻轻发抖。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=sideeye">
+          <span class="number">07</span>
+          <span class="name">嫌弃斜眼</span>
+          <span class="desc">半眯手绘白眼、黑瞳靠右斜瞟，橙色小歪嘴轻轻抽动。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=sweat">
+          <span class="number">08</span>
+          <span class="name">流汗</span>
+          <span class="desc">紧张手绘白眼、黑瞳左右躲闪，右上汗滴滑落，橙色小嘴轻轻发抖。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=crying">
+          <span class="number">09</span>
+          <span class="name">大哭</span>
+          <span class="desc">参考图版下垂手绘白眼、两条蓝色竖泪流下来，橙色波浪嘴轻轻发抖。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=starry">
+          <span class="number">10</span>
+          <span class="name">星星眼</span>
+          <span class="desc">参考图版左大右小纯白眼，橙色四角星在眼里闪一下，小橙圆嘴轻轻弹动。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=stare">
+          <span class="number">11</span>
+          <span class="name">盯盯看</span>
+          <span class="desc">参考图版两个超大纯白眼、黑瞳贴在下方内侧，没有嘴，眼神轻轻往中间挤。</span>
+        </a>
+
+        <a class="card" href="./index.html?emotion=dazed">
+          <span class="number">12</span>
+          <span class="name">半睁眼</span>
+          <span class="desc">复刻参考图：黑底两片半睁白眼，黑色圆瞳从上方压下来，整体懒懒地轻轻下压。</span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>

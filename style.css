@@ -1,0 +1,2756 @@
+:root {
+  --bg: #000000;
+  --cream: #ffffff;
+  --ink: #141111;
+  --orange: #ff7433;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body.emotion-happy,
+body.emotion-sleepy,
+body.emotion-angry,
+body.emotion-smirk,
+body.emotion-worried,
+body.emotion-sideeye,
+body.emotion-sweat,
+body.emotion-crying,
+body.emotion-starry,
+body.emotion-stare,
+body.emotion-dazed {
+  --bg: #000000;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  width: min(92vw, 466px);
+  min-height: 100vh;
+  place-items: center;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+.emoji {
+  --emoji-shift-x: 0px;
+  --emoji-shift-y: 0px;
+  --emoji-scale: 1;
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  transform-origin: 50% 52%;
+  animation: bodyBob 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+body.emotion-happy .scene,
+body.emotion-sleepy .scene,
+body.emotion-angry .scene,
+body.emotion-smirk .scene,
+body.emotion-worried .scene,
+body.emotion-sideeye .scene,
+body.emotion-sweat .scene,
+body.emotion-crying .scene,
+body.emotion-starry .scene,
+body.emotion-stare .scene,
+body.emotion-dazed .scene {
+  width: min(92vw, 466px);
+  min-height: auto;
+  height: auto;
+}
+
+body.emotion-happy .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: stifledBody 3.2s ease-in-out infinite;
+}
+
+body.emotion-sleepy .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: sleepyBody 4.4s ease-in-out infinite;
+}
+
+body.emotion-angry .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: angryBody 1.35s ease-in-out infinite;
+}
+
+body.emotion-smirk .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: smirkBody 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+body.emotion-worried .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: worriedBody 3.1s ease-in-out infinite;
+}
+
+body.emotion-sideeye .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: sideeyeBody 3.6s cubic-bezier(0.45, 0, 0.22, 1) infinite;
+}
+
+body.emotion-sweat .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: sweatBody 2.7s ease-in-out infinite;
+}
+
+body.emotion-crying .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: cryingBody 1.15s ease-in-out infinite;
+}
+
+body.emotion-starry .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: starryBody 1.85s ease-in-out infinite;
+}
+
+body.emotion-stare .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: stareBody 2.8s ease-in-out infinite;
+}
+
+body.emotion-dazed .emoji {
+  width: min(92vw, 466px);
+  aspect-ratio: 466 / 410;
+  animation: dazedBody 3s ease-in-out infinite;
+}
+
+body.emotion-happy .float-layer,
+body.emotion-happy .happy-eyes,
+body.emotion-happy .mouth-happy,
+body.emotion-happy .reference-pupils {
+  transition: transform 180ms cubic-bezier(0.16, 0.95, 0.22, 1.24), stroke-width 180ms ease;
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.float-layer {
+  transform-origin: 50% 50%;
+  transform: translate(var(--emoji-shift-x), var(--emoji-shift-y)) scale(var(--emoji-scale));
+  transition: transform 560ms cubic-bezier(0.18, 0.9, 0.25, 1);
+}
+
+.emoji.emotion-happy {
+  --emoji-shift-y: 10px;
+  --emoji-scale: 1.02;
+}
+
+.emoji.emotion-sleepy {
+  --emoji-shift-x: -12px;
+  --emoji-shift-y: 16px;
+  --emoji-scale: 0.96;
+}
+
+.emoji.emotion-angry {
+  --emoji-shift-y: 2px;
+  --emoji-scale: 0.98;
+}
+
+.emoji.emotion-smirk {
+  --emoji-shift-y: 28px;
+  --emoji-scale: 0.95;
+}
+
+.emoji.emotion-worried {
+  --emoji-shift-y: 18px;
+  --emoji-scale: 1.06;
+}
+
+.emoji.emotion-sideeye {
+  --emoji-shift-y: 14px;
+  --emoji-scale: 1.04;
+}
+
+.emoji.emotion-sweat {
+  --emoji-shift-y: 16px;
+  --emoji-scale: 1.04;
+}
+
+.emoji.emotion-crying {
+  --emoji-shift-y: -2px;
+  --emoji-scale: 0.99;
+}
+
+.emoji.emotion-starry {
+  --emoji-shift-y: 18px;
+  --emoji-scale: 1.03;
+}
+
+.emoji.emotion-stare {
+  --emoji-shift-x: -6px;
+  --emoji-shift-y: 10px;
+  --emoji-scale: 0.92;
+}
+
+.emoji.emotion-dazed {
+  --emoji-shift-y: 16px;
+  --emoji-scale: 0.95;
+}
+
+.eyes {
+  transform-origin: 50% 49%;
+  transition: transform 160ms cubic-bezier(0.2, 0.85, 0.24, 1.26);
+}
+
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.2, 0.85, 0.24, 1.2);
+}
+
+.eye-right {
+  transition-delay: 18ms;
+}
+
+.pupils {
+  transform-origin: 50% 49%;
+  transition: transform 260ms cubic-bezier(0.18, 0.9, 0.2, 1);
+}
+
+.pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 70ms ease-out, transform 130ms cubic-bezier(0.2, 0.85, 0.24, 1.2);
+}
+
+.pupil-right {
+  transition-delay: 14ms;
+}
+
+.happy-eyes,
+.mouth-happy,
+.food-crumbs,
+.sleepy-face,
+.angry-face,
+.smirk-face,
+.worried-face,
+.sideeye-face,
+.sweat-face,
+.crying-face,
+.starry-face,
+.stare-face,
+.dazed-face {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.happy-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 0.95, 0.22, 1.24);
+}
+
+.happy-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reference-eye,
+.reference-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.reference-pupils {
+  transform-origin: 50% 39%;
+  transition: transform 260ms cubic-bezier(0.18, 0.9, 0.2, 1);
+}
+
+.sleepy-face,
+.sleepy-eyes,
+.sleep-bubbles {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sleepy-face {
+  transition: opacity 180ms ease, transform 240ms ease;
+}
+
+.sleepy-eyes {
+  animation: sleepyEyes 4.4s ease-in-out infinite;
+}
+
+.sleepy-pupils {
+  transform-origin: 50% 40%;
+  animation: sleepyPupils 4.4s ease-in-out infinite;
+}
+
+.sleepy-eye,
+.sleepy-lid,
+.sleep-z {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sleepy-lid {
+  animation: sleepyLids 4.4s ease-in-out infinite;
+}
+
+.mouth-sleepy {
+  stroke-dasharray: none;
+  transform-origin: 50% 50%;
+  animation: sleepyMouth 2.6s ease-in-out infinite;
+}
+
+.sleep-bubbles {
+  transform-origin: 78% 22%;
+}
+
+.sleep-z {
+  opacity: 0;
+  animation: sleepZPop 3.2s ease-in-out infinite;
+}
+
+.sleep-z-small {
+  animation-delay: 0ms;
+}
+
+.sleep-z-mid {
+  animation-delay: 560ms;
+}
+
+.sleep-z-big {
+  animation-delay: 1120ms;
+}
+
+.angry-face {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 180ms ease;
+}
+
+.smirk-face,
+.smirk-eyes,
+.smirk-eye,
+.smirk-pupils,
+.smirk-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.smirk-face {
+  transition: opacity 180ms ease;
+}
+
+.smirk-eyes {
+  animation: smirkEyes 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.smirk-eye-left {
+  transform-origin: 64% 100%;
+  animation: smirkLeftEye 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.smirk-eye-right {
+  transform-origin: 36% 100%;
+  animation: smirkRightEye 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.smirk-pupils {
+  transform-origin: 50% 55%;
+  animation: smirkPupils 4.2s cubic-bezier(0.38, 0, 0.2, 1) infinite;
+}
+
+.smirk-pupil-left {
+  animation: smirkLeftPupil 4.2s cubic-bezier(0.34, 0, 0.18, 1) infinite;
+}
+
+.smirk-pupil-right {
+  animation: smirkRightPupil 4.2s cubic-bezier(0.34, 0, 0.18, 1) infinite;
+}
+
+.worried-face,
+.worried-eyes,
+.worried-eye,
+.worried-pupils,
+.worried-pupil,
+.mouth-worried {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.worried-face {
+  transition: opacity 180ms ease;
+}
+
+.worried-eyes {
+  animation: worriedEyes 3.1s ease-in-out infinite;
+}
+
+.worried-pupils {
+  transform-origin: 50% 42%;
+  animation: worriedPupils 3.1s cubic-bezier(0.32, 0, 0.2, 1) infinite;
+}
+
+.worried-eye-left {
+  animation: worriedLeftEye 3.1s ease-in-out infinite;
+}
+
+.worried-eye-right {
+  animation: worriedRightEye 3.1s ease-in-out infinite;
+}
+
+.emoji .mouth-worried {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  animation: worriedMouth 620ms ease-in-out infinite;
+}
+
+.sideeye-face,
+.sideeye-brow,
+.sideeye-eyes,
+.sideeye-eye,
+.sideeye-pupils,
+.sideeye-pupil,
+.mouth-sideeye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sideeye-face {
+  transition: opacity 180ms ease;
+}
+
+.sideeye-brow {
+  transform-origin: 55% 90%;
+  animation: sideeyeBrow 3.6s cubic-bezier(0.45, 0, 0.22, 1) infinite;
+}
+
+.sideeye-eyes {
+  animation: sideeyeEyes 3.6s cubic-bezier(0.45, 0, 0.22, 1) infinite;
+}
+
+.sideeye-eye-left {
+  transform-origin: 62% 45%;
+  animation: sideeyeLeftEye 3.6s ease-in-out infinite;
+}
+
+.sideeye-eye-right {
+  transform-origin: 38% 45%;
+  animation: sideeyeRightEye 3.6s ease-in-out infinite;
+}
+
+.sideeye-pupils {
+  transform-origin: 58% 42%;
+  animation: sideeyePupils 3.6s cubic-bezier(0.38, 0, 0.2, 1) infinite;
+}
+
+.emoji .mouth-sideeye {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  animation: sideeyeMouth 1.8s ease-in-out infinite;
+}
+
+.sweat-face,
+.sweat-eyes,
+.sweat-eye,
+.sweat-pupils,
+.sweat-pupil,
+.sweat-lid,
+.sweat-drop,
+.mouth-sweat {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sweat-face {
+  transition: opacity 180ms ease;
+}
+
+.sweat-eyes {
+  animation: sweatEyes 2.7s ease-in-out infinite;
+}
+
+.sweat-eye-left {
+  transform-origin: 56% 44%;
+  animation: sweatLeftEye 2.7s ease-in-out infinite;
+}
+
+.sweat-eye-right {
+  transform-origin: 44% 44%;
+  animation: sweatRightEye 2.7s ease-in-out infinite;
+}
+
+.sweat-pupils {
+  transform-origin: 50% 42%;
+  animation: sweatPupils 2.7s cubic-bezier(0.34, 0, 0.2, 1) infinite;
+}
+
+.sweat-lid {
+  transform-origin: bottom center;
+  animation: sweatLowerLid 2.7s ease-in-out infinite;
+}
+
+.sweat-drop-main {
+  transform-origin: 50% 15%;
+  animation: sweatDropMain 2.7s ease-in-out infinite;
+}
+
+.emoji .mouth-sweat {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  animation: sweatMouth 720ms ease-in-out infinite;
+}
+
+.crying-face,
+.crying-eyes,
+.crying-eye,
+.crying-pupils,
+.crying-pupil,
+.crying-lid,
+.crying-tears,
+.crying-tear-bag,
+.crying-tear,
+.crying-tear-highlight,
+.crying-splash,
+.mouth-crying {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.crying-face {
+  transition: opacity 180ms ease;
+}
+
+.crying-eyes {
+  animation: cryingEyes 1.15s ease-in-out infinite;
+}
+
+.crying-eye-left {
+  transform-origin: 58% 48%;
+  animation: cryingLeftEye 1.15s ease-in-out infinite;
+}
+
+.crying-eye-right {
+  transform-origin: 42% 48%;
+  animation: cryingRightEye 1.15s ease-in-out infinite;
+}
+
+.crying-pupils {
+  transform-origin: 50% 42%;
+  animation: cryingPupils 1.15s ease-in-out infinite;
+}
+
+.crying-lid {
+  animation: cryingLids 1.15s ease-in-out infinite;
+}
+
+.crying-tears {
+  animation: cryingTears 1.65s ease-in-out infinite;
+}
+
+.crying-tear-left {
+  transform-origin: 50% 0%;
+  animation: cryingLeftTear 1.65s ease-in-out infinite;
+}
+
+.crying-tear-right {
+  transform-origin: 50% 0%;
+  animation: cryingRightTear 1.65s ease-in-out infinite;
+}
+
+.crying-tear-highlight {
+  transform-origin: 50% 0%;
+  animation: cryingTearHighlight 1.65s ease-in-out infinite;
+}
+
+.crying-tear-bag {
+  animation: cryingTearBag 1.15s ease-in-out infinite;
+}
+
+.crying-splash {
+  animation: cryingSplash 1.15s ease-in-out infinite;
+}
+
+.emoji .mouth-crying {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-origin: center;
+  animation: cryingMouth 1.15s ease-in-out infinite;
+}
+
+.starry-face,
+.starry-eyes,
+.starry-eye,
+.starry-star,
+.mouth-starry {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.starry-face {
+  transition: opacity 180ms ease;
+}
+
+.starry-eyes {
+  animation: starryEyes 1.85s ease-in-out infinite;
+}
+
+.starry-eye-left {
+  transform-origin: 54% 55%;
+  animation: starryLeftEye 1.85s ease-in-out infinite;
+}
+
+.starry-eye-right {
+  transform-origin: 46% 55%;
+  animation: starryRightEye 1.85s ease-in-out infinite;
+}
+
+.starry-star-left {
+  animation: starryLeftStar 1.85s cubic-bezier(0.18, 0.9, 0.18, 1.25) infinite;
+}
+
+.starry-star-right {
+  animation: starryRightStar 1.85s cubic-bezier(0.18, 0.9, 0.18, 1.25) infinite;
+}
+
+.emoji .mouth-starry {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: starryMouth 1.85s ease-in-out infinite;
+}
+
+.stare-face,
+.stare-eyes,
+.stare-eye,
+.stare-pupils,
+.stare-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.stare-face {
+  transition: opacity 180ms ease;
+}
+
+.stare-eyes {
+  animation: stareEyes 2.8s ease-in-out infinite;
+}
+
+.stare-eye-left {
+  transform-origin: 58% 64%;
+  animation: stareLeftEye 2.8s ease-in-out infinite;
+}
+
+.stare-eye-right {
+  transform-origin: 42% 64%;
+  animation: stareRightEye 2.8s ease-in-out infinite;
+}
+
+.stare-pupils {
+  transform-origin: 50% 68%;
+  animation: starePupils 2.8s cubic-bezier(0.34, 0, 0.2, 1) infinite;
+}
+
+.stare-pupil-left {
+  transform-origin: 62% 48%;
+  animation: stareLeftPupil 2.8s cubic-bezier(0.34, 0, 0.2, 1) infinite;
+}
+
+.stare-pupil-right {
+  transform-origin: 38% 48%;
+  animation: stareRightPupil 2.8s cubic-bezier(0.34, 0, 0.2, 1) infinite;
+}
+
+.dazed-face,
+.dazed-eyes,
+.dazed-eye,
+.dazed-pupils,
+.dazed-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dazed-face {
+  transition: opacity 180ms ease;
+}
+
+.dazed-eyes {
+  animation: dazedEyes 2.4s ease-in-out infinite;
+}
+
+.dazed-pupils {
+  transform-origin: 50% 43%;
+  animation: dazedPupilsLook 2.7s ease-in-out infinite;
+}
+
+.angry-eyes,
+.angry-eye,
+.angry-pupil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.angry-eyes {
+  animation: angryEyes 1.35s ease-in-out infinite;
+}
+
+.angry-pupil {
+  animation: angryPupils 1.35s ease-in-out infinite;
+}
+
+.angry-pupil-left {
+  animation-name: angryLeftPupil;
+}
+
+.angry-pupil-right {
+  animation-name: angryRightPupil;
+}
+
+.emoji .mouth-angry {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: angryMouth 980ms ease-in-out infinite;
+}
+
+.crumb {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lid {
+  fill: var(--bg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 110ms cubic-bezier(0.2, 0.9, 0.18, 1);
+}
+
+.lid-top {
+  transform: translateY(-108%);
+}
+
+.lid-bottom {
+  transform: translateY(108%);
+}
+
+.lid-right-top,
+.lid-right-bottom {
+  transition-delay: 18ms;
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scaleY(0.45);
+  transition: opacity 60ms ease-out, transform 120ms cubic-bezier(0.2, 0.85, 0.24, 1.2);
+}
+
+.blink-left {
+  transition-delay: 8ms;
+}
+
+.mouth {
+  transform-box: fill-box;
+  transform-origin: 0% 0%;
+  stroke-dasharray: 37;
+  stroke-dashoffset: 0;
+  transition: opacity 160ms ease, transform 240ms cubic-bezier(0.16, 0.95, 0.22, 1.24), stroke-width 180ms ease;
+}
+
+.mouth-happy {
+  transform-origin: 50% 50%;
+}
+
+.emoji.look-left .pupils {
+  transform: translate(-7px, 4px);
+  transition-duration: 180ms;
+}
+
+.emoji.look-right .pupils {
+  transform: translate(5px, -2px);
+  transition-duration: 180ms;
+}
+
+.emoji.look-up .pupils {
+  transform: translate(-3px, -8px);
+  transition-duration: 160ms;
+}
+
+.emoji.peek .pupils {
+  transform: translate(4px, 5px);
+  transition-duration: 130ms;
+}
+
+.emoji.peek .float-layer {
+  transform: rotate(0.75deg) translateX(3px);
+}
+
+.emoji.look-left .float-layer {
+  transform: rotate(-0.55deg) translateX(-2px);
+}
+
+.emoji.look-right .float-layer {
+  transform: rotate(0.55deg) translateX(2px);
+}
+
+.emoji.blinking .eyes {
+  transform: translateY(3px) scale(1.018, 0.74);
+  transition-duration: 84ms;
+}
+
+.emoji.blinking .eye {
+  transform: scale(1.025, 0.72);
+  transition-duration: 84ms;
+}
+
+.emoji.blinking .pupil {
+  opacity: 0;
+  transform: scale(1.12, 0.05);
+  transition-duration: 62ms;
+}
+
+.emoji.blinking .lid-top,
+.emoji.blinking .lid-bottom {
+  transform: translateY(0);
+  transition-duration: 76ms;
+}
+
+.emoji.blinking .blink {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.emoji.opening .eyes {
+  transform: translateY(-2px) scale(0.985, 1.09);
+  transition-duration: 150ms;
+}
+
+.emoji.opening .eye {
+  transform: scale(0.985, 1.08);
+}
+
+.emoji.soft-squint .eyes {
+  transform: translateY(1px) scale(1.012, 0.9);
+}
+
+.emoji.soft-squint .eye {
+  transform: scale(1.016, 0.88);
+}
+
+.emoji.soft-squint .lid-top {
+  transform: translateY(-35%);
+}
+
+.emoji.soft-squint .lid-bottom {
+  transform: translateY(72%);
+}
+
+.emoji.boop .mouth {
+  stroke-width: 9.5px;
+  transform: translateY(-3px) rotate(-8deg) scale(1.12, 0.9);
+}
+
+.emoji.shy .mouth {
+  transform: translateY(2px) rotate(7deg) scale(0.86, 1.08);
+}
+
+.emoji.emotion-happy .eyes,
+.emoji.emotion-happy .mouth-cute {
+  opacity: 0;
+}
+
+.emoji.emotion-sleepy .eyes,
+.emoji.emotion-sleepy .mouth-cute,
+.emoji.emotion-sleepy .happy-eyes,
+.emoji.emotion-sleepy .mouth-happy,
+.emoji.emotion-sleepy .food-crumbs,
+.emoji.emotion-sleepy .smirk-face,
+.emoji.emotion-sleepy .worried-face,
+.emoji.emotion-sleepy .sideeye-face,
+.emoji.emotion-sleepy .sweat-face,
+.emoji.emotion-sleepy .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-angry .eyes,
+.emoji.emotion-angry .mouth-cute,
+.emoji.emotion-angry .happy-eyes,
+.emoji.emotion-angry .mouth-happy,
+.emoji.emotion-angry .food-crumbs,
+.emoji.emotion-angry .sleepy-face,
+.emoji.emotion-angry .smirk-face,
+.emoji.emotion-angry .worried-face,
+.emoji.emotion-angry .sideeye-face,
+.emoji.emotion-angry .sweat-face,
+.emoji.emotion-angry .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-smirk .eyes,
+.emoji.emotion-smirk .mouth-cute,
+.emoji.emotion-smirk .happy-eyes,
+.emoji.emotion-smirk .mouth-happy,
+.emoji.emotion-smirk .food-crumbs,
+.emoji.emotion-smirk .sleepy-face,
+.emoji.emotion-smirk .angry-face,
+.emoji.emotion-smirk .worried-face,
+.emoji.emotion-smirk .sideeye-face,
+.emoji.emotion-smirk .sweat-face,
+.emoji.emotion-smirk .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-worried .eyes,
+.emoji.emotion-worried .mouth-cute,
+.emoji.emotion-worried .happy-eyes,
+.emoji.emotion-worried .mouth-happy,
+.emoji.emotion-worried .food-crumbs,
+.emoji.emotion-worried .sleepy-face,
+.emoji.emotion-worried .angry-face,
+.emoji.emotion-worried .smirk-face,
+.emoji.emotion-worried .sideeye-face,
+.emoji.emotion-worried .sweat-face,
+.emoji.emotion-worried .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-sideeye .eyes,
+.emoji.emotion-sideeye .mouth-cute,
+.emoji.emotion-sideeye .happy-eyes,
+.emoji.emotion-sideeye .mouth-happy,
+.emoji.emotion-sideeye .food-crumbs,
+.emoji.emotion-sideeye .sleepy-face,
+.emoji.emotion-sideeye .angry-face,
+.emoji.emotion-sideeye .smirk-face,
+.emoji.emotion-sideeye .worried-face,
+.emoji.emotion-sideeye .sweat-face,
+.emoji.emotion-sideeye .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-sweat .eyes,
+.emoji.emotion-sweat .mouth-cute,
+.emoji.emotion-sweat .happy-eyes,
+.emoji.emotion-sweat .mouth-happy,
+.emoji.emotion-sweat .food-crumbs,
+.emoji.emotion-sweat .sleepy-face,
+.emoji.emotion-sweat .angry-face,
+.emoji.emotion-sweat .smirk-face,
+.emoji.emotion-sweat .worried-face,
+.emoji.emotion-sweat .sideeye-face,
+.emoji.emotion-sweat .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-crying .eyes,
+.emoji.emotion-crying .mouth-cute,
+.emoji.emotion-crying .happy-eyes,
+.emoji.emotion-crying .mouth-happy,
+.emoji.emotion-crying .food-crumbs,
+.emoji.emotion-crying .sleepy-face,
+.emoji.emotion-crying .angry-face,
+.emoji.emotion-crying .smirk-face,
+.emoji.emotion-crying .worried-face,
+.emoji.emotion-crying .sideeye-face,
+.emoji.emotion-crying .sweat-face {
+  opacity: 0;
+}
+
+.emoji.emotion-starry .eyes,
+.emoji.emotion-starry .mouth-cute,
+.emoji.emotion-starry .happy-eyes,
+.emoji.emotion-starry .mouth-happy,
+.emoji.emotion-starry .food-crumbs,
+.emoji.emotion-starry .sleepy-face,
+.emoji.emotion-starry .angry-face,
+.emoji.emotion-starry .smirk-face,
+.emoji.emotion-starry .worried-face,
+.emoji.emotion-starry .sideeye-face,
+.emoji.emotion-starry .sweat-face,
+.emoji.emotion-starry .crying-face {
+  opacity: 0;
+}
+
+.emoji.emotion-stare .eyes,
+.emoji.emotion-stare .mouth-cute,
+.emoji.emotion-stare .happy-eyes,
+.emoji.emotion-stare .mouth-happy,
+.emoji.emotion-stare .food-crumbs,
+.emoji.emotion-stare .sleepy-face,
+.emoji.emotion-stare .angry-face,
+.emoji.emotion-stare .smirk-face,
+.emoji.emotion-stare .worried-face,
+.emoji.emotion-stare .sideeye-face,
+.emoji.emotion-stare .sweat-face,
+.emoji.emotion-stare .crying-face,
+.emoji.emotion-stare .starry-face {
+  opacity: 0;
+}
+
+.emoji.emotion-dazed .eyes,
+.emoji.emotion-dazed .mouth-cute,
+.emoji.emotion-dazed .happy-eyes,
+.emoji.emotion-dazed .mouth-happy,
+.emoji.emotion-dazed .food-crumbs,
+.emoji.emotion-dazed .sleepy-face,
+.emoji.emotion-dazed .angry-face,
+.emoji.emotion-dazed .smirk-face,
+.emoji.emotion-dazed .worried-face,
+.emoji.emotion-dazed .sideeye-face,
+.emoji.emotion-dazed .sweat-face,
+.emoji.emotion-dazed .crying-face,
+.emoji.emotion-dazed .starry-face,
+.emoji.emotion-dazed .stare-face {
+  opacity: 0;
+}
+
+.emoji.emotion-happy .happy-eyes,
+.emoji.emotion-happy .mouth-happy,
+.emoji.emotion-happy .food-crumbs {
+  opacity: 1;
+}
+
+.emoji.emotion-sleepy .sleepy-face {
+  opacity: 1;
+}
+
+.emoji.emotion-angry .angry-face {
+  opacity: 1;
+}
+
+.emoji.emotion-smirk .smirk-face {
+  opacity: 1;
+}
+
+.emoji.emotion-worried .worried-face {
+  opacity: 1;
+}
+
+.emoji.emotion-sideeye .sideeye-face {
+  opacity: 1;
+}
+
+.emoji.emotion-sweat .sweat-face {
+  opacity: 1;
+}
+
+.emoji.emotion-crying .crying-face {
+  opacity: 1;
+}
+
+.emoji.emotion-starry .starry-face {
+  opacity: 1;
+}
+
+.emoji.emotion-stare .stare-face {
+  opacity: 1;
+}
+
+.emoji.emotion-dazed .dazed-face {
+  opacity: 1;
+}
+
+.emoji.emotion-happy .happy-eyes {
+  transform: translateY(0) scale(1);
+}
+
+.emoji.emotion-happy .mouth-happy {
+  transform: none;
+  animation: nervousMouth 720ms ease-in-out infinite;
+}
+
+.emoji.emotion-happy .crumb {
+  animation: crumbFall 960ms linear infinite;
+}
+
+.emoji.emotion-happy .crumb-left-a {
+  --scatter-x: -16px;
+  --scatter-y: -6px;
+  animation-delay: -120ms;
+  animation-duration: 1180ms;
+}
+
+.emoji.emotion-happy .crumb-left-tiny {
+  --scatter-x: -10px;
+  --scatter-y: 2px;
+  animation-delay: -520ms;
+  animation-duration: 1320ms;
+}
+
+.emoji.emotion-happy .crumb-center-tiny {
+  --scatter-x: 3px;
+  --scatter-y: -12px;
+  animation-delay: -760ms;
+  animation-duration: 1480ms;
+}
+
+.emoji.emotion-happy .crumb-right-a {
+  --scatter-x: 16px;
+  --scatter-y: 5px;
+  animation-delay: -960ms;
+  animation-duration: 1240ms;
+}
+
+.emoji.emotion-happy .crumb-right-tiny {
+  --scatter-x: 10px;
+  --scatter-y: -1px;
+  animation-delay: -340ms;
+  animation-duration: 1360ms;
+}
+
+.emoji.emotion-happy.giggle .happy-eyes {
+  transform: translate(-3px, 2px) rotate(-0.45deg) scale(1.008, 0.992);
+}
+
+.emoji.emotion-happy.giggle-right .happy-eyes {
+  transform: translate(3px, 1px) rotate(0.45deg) scale(1.006, 0.994);
+}
+
+.emoji.emotion-happy.giggle .reference-pupils {
+  transform: translate(-7px, 4px);
+}
+
+.emoji.emotion-happy.giggle-right .reference-pupils {
+  transform: translate(6px, 3px);
+}
+
+.emoji.emotion-happy.laugh .mouth-happy {
+  stroke-width: 10px;
+}
+
+.emoji.emotion-happy.bounce-smile .mouth-happy {
+  stroke-width: 9.5px;
+}
+
+.emoji.emotion-happy.shy .reference-pupils {
+  transform: translate(2px, -3px);
+}
+
+.emoji.emotion-happy.shy .mouth-happy {
+  stroke-width: 9.75px;
+}
+
+@keyframes bodyBob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  38% {
+    transform: translateY(-8px) scale(1.004);
+  }
+
+  56% {
+    transform: translateY(-3px) scale(0.998, 1.005);
+  }
+
+  72% {
+    transform: translateY(2px) scale(1.003, 0.998);
+  }
+}
+
+@keyframes stifledBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  20% {
+    transform: translateY(-2px) rotate(-0.18deg) scale(1.002, 0.998);
+  }
+
+  36% {
+    transform: translateY(1px) rotate(0.16deg) scale(0.998, 1.003);
+  }
+
+  48% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  68% {
+    transform: translateY(-1px) rotate(0.12deg) scale(1.001);
+  }
+
+  73% {
+    transform: translateY(1px) rotate(-0.12deg) scale(0.999, 1.002);
+  }
+}
+
+@keyframes sleepyBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  34% {
+    transform: translateY(5px) rotate(0.7deg) scale(0.998, 1.002);
+  }
+
+  48% {
+    transform: translateY(8px) rotate(1deg) scale(0.996, 1.004);
+  }
+
+  62% {
+    transform: translateY(1px) rotate(-0.25deg) scale(1.001, 0.999);
+  }
+}
+
+@keyframes angryBody {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  16% {
+    transform: translate(-0.8px, 0.4px) rotate(-0.08deg) scale(1.001, 0.999);
+  }
+
+  32% {
+    transform: translate(0.9px, -0.3px) rotate(0.08deg) scale(0.999, 1.001);
+  }
+
+  48% {
+    transform: translate(-0.5px, -0.5px) rotate(-0.04deg) scale(1.0005);
+  }
+
+  64% {
+    transform: translate(0.6px, 0.4px) rotate(0.05deg) scale(0.9995, 1.0005);
+  }
+
+  82% {
+    transform: translate(-0.2px, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes smirkBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  12% {
+    transform: translateY(1px) rotate(-0.08deg) scale(1.002, 0.998);
+  }
+
+  24% {
+    transform: translateY(2px) rotate(-0.32deg) scale(1.004, 0.996);
+  }
+
+  34%,
+  44% {
+    transform: translateY(2px) rotate(-0.32deg) scale(1.004, 0.996);
+  }
+
+  62% {
+    transform: translateY(1px) rotate(-0.14deg) scale(1.002);
+  }
+
+  82% {
+    transform: translateY(-0.5px) rotate(0.1deg) scale(1.001, 0.999);
+  }
+}
+
+@keyframes smirkEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  10% {
+    transform: translateY(0.5px) scale(1.002, 0.985);
+  }
+
+  22% {
+    transform: translateY(2.4px) scale(1.014, 0.91);
+  }
+
+  32%,
+  44% {
+    transform: translateY(2.4px) scale(1.014, 0.91);
+  }
+
+  60% {
+    transform: translateY(1.4px) scale(1.008, 0.95);
+  }
+
+  78% {
+    transform: translateY(0.6px) scale(1.003, 0.976);
+  }
+
+  92% {
+    transform: translateY(0) scale(0.999, 1.004);
+  }
+}
+
+@keyframes smirkLeftEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  22% {
+    transform: translate(-2.2px, 1.8px) rotate(-2.4deg) scale(1.025, 0.9);
+  }
+
+  32%,
+  44% {
+    transform: translate(-2.2px, 1.8px) rotate(-2.4deg) scale(1.025, 0.9);
+  }
+
+  62% {
+    transform: translate(-1px, 1px) rotate(-1deg) scale(1.014, 0.955);
+  }
+
+  82% {
+    transform: translate(0.3px, 0.2px) rotate(0.25deg) scale(1.004, 0.988);
+  }
+}
+
+@keyframes smirkRightEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  20% {
+    transform: translate(2px, 1.7px) rotate(2.1deg) scale(1.022, 0.905);
+  }
+
+  32%,
+  44% {
+    transform: translate(2px, 1.7px) rotate(2.1deg) scale(1.022, 0.905);
+  }
+
+  62% {
+    transform: translate(0.8px, 0.9px) rotate(0.8deg) scale(1.012, 0.956);
+  }
+
+  84% {
+    transform: translate(-0.3px, 0.1px) rotate(-0.2deg) scale(1.003, 0.99);
+  }
+}
+
+@keyframes smirkPupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-26px, 2px);
+  }
+
+  26% {
+    transform: translate(-58px, 4px);
+  }
+
+  34%,
+  46% {
+    transform: translate(-58px, 4px);
+  }
+
+  58% {
+    transform: translate(-45px, 3.2px);
+  }
+
+  72% {
+    transform: translate(-25px, 2px);
+  }
+
+  88% {
+    transform: translate(-8px, 0.8px);
+  }
+}
+
+@keyframes smirkLeftPupil {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  24% {
+    transform: translate(-9px, 1.4px) scale(1.105, 0.895);
+  }
+
+  34%,
+  46% {
+    transform: translate(-9px, 1.4px) scale(1.105, 0.895);
+  }
+
+  64% {
+    transform: translate(-6px, 1px) scale(1.075, 0.925);
+  }
+
+  82% {
+    transform: translate(-0.3px, 0.1px) scale(1.008, 0.992);
+  }
+
+  94% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes smirkRightPupil {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  22% {
+    transform: translate(-8.5px, 1.2px) scale(0.895, 1.105);
+  }
+
+  34%,
+  46% {
+    transform: translate(-8.5px, 1.2px) scale(0.895, 1.105);
+  }
+
+  64% {
+    transform: translate(-5.5px, 0.9px) scale(0.93, 1.07);
+  }
+
+  82% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  94% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes worriedBody {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  16% {
+    transform: translate(-1.4px, 1.2px) rotate(-0.24deg) scale(1.003, 0.997);
+  }
+
+  30% {
+    transform: translate(1.2px, -0.8px) rotate(0.18deg) scale(0.998, 1.002);
+  }
+
+  46% {
+    transform: translate(-1.2px, 1.8px) rotate(-0.2deg) scale(1.002, 0.998);
+  }
+
+  68% {
+    transform: translate(1px, 0.5px) rotate(0.12deg) scale(0.999, 1.001);
+  }
+
+  84% {
+    transform: translate(-0.4px, 0.2px) rotate(-0.04deg) scale(1);
+  }
+}
+
+@keyframes worriedEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  18% {
+    transform: translateY(-1px) scale(0.99, 1.02);
+  }
+
+  32% {
+    transform: translateY(1.6px) scale(1.012, 0.965);
+  }
+
+  50% {
+    transform: translateY(0.2px) scale(1.002, 0.99);
+  }
+
+  70% {
+    transform: translateY(1.4px) scale(1.01, 0.97);
+  }
+
+  88% {
+    transform: translateY(-0.2px) scale(0.998, 1.006);
+  }
+}
+
+@keyframes worriedLeftEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  18% {
+    transform: translate(-0.8px, -0.6px) rotate(-0.4deg) scale(0.985, 1.018);
+  }
+
+  32% {
+    transform: translate(1.1px, 1.4px) rotate(0.6deg) scale(1.012, 0.965);
+  }
+
+  52% {
+    transform: translate(-0.6px, 0.2px) rotate(-0.2deg) scale(1.004, 0.988);
+  }
+
+  72% {
+    transform: translate(0.8px, 1.2px) rotate(0.4deg) scale(1.01, 0.972);
+  }
+}
+
+@keyframes worriedRightEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  16% {
+    transform: translate(0.8px, -0.5px) rotate(0.36deg) scale(0.99, 1.016);
+  }
+
+  34% {
+    transform: translate(-1px, 1.3px) rotate(-0.56deg) scale(1.01, 0.968);
+  }
+
+  54% {
+    transform: translate(0.5px, 0.2px) rotate(0.18deg) scale(0.996, 1.006);
+  }
+
+  74% {
+    transform: translate(-0.8px, 1.2px) rotate(-0.36deg) scale(1.008, 0.974);
+  }
+}
+
+@keyframes worriedPupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  12% {
+    transform: translate(-3px, -7px);
+  }
+
+  24% {
+    transform: translate(8px, -10px);
+  }
+
+  34% {
+    transform: translate(8px, -10px);
+  }
+
+  48% {
+    transform: translate(-9px, -5px);
+  }
+
+  62% {
+    transform: translate(6px, -2px);
+  }
+
+  78% {
+    transform: translate(-7px, -6px);
+  }
+
+  92% {
+    transform: translate(-1px, -2px);
+  }
+}
+
+@keyframes worriedMouth {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    stroke-width: 9px;
+  }
+
+  28% {
+    transform: translate(-1px, 1.2px) scale(1.08, 0.86);
+    stroke-width: 10px;
+  }
+
+  56% {
+    transform: translate(1px, -0.8px) scale(0.94, 1.12);
+    stroke-width: 8.2px;
+  }
+
+  78% {
+    transform: translate(-0.5px, 0.6px) scale(1.04, 0.92);
+    stroke-width: 9.4px;
+  }
+}
+
+@keyframes sideeyeBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  22% {
+    transform: translateY(0.8px) rotate(-0.12deg) scale(1.001, 0.999);
+  }
+
+  48% {
+    transform: translateY(-0.6px) rotate(0.08deg) scale(0.999, 1.001);
+  }
+
+  76% {
+    transform: translateY(0.4px) rotate(-0.06deg) scale(1.0005);
+  }
+}
+
+@keyframes sideeyeBrow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  22%,
+  46% {
+    opacity: 1;
+    transform: translateY(20px) rotate(-7deg) scale(1.18, 0.68);
+  }
+
+  58% {
+    opacity: 1;
+    transform: translateY(8px) rotate(-3deg) scale(1.08, 0.82);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes sideeyeEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  22%,
+  46% {
+    transform: translateY(4px) scale(1.03, 0.78);
+  }
+
+  68% {
+    transform: translateY(1.8px) scale(1.012, 0.9);
+  }
+
+  84% {
+    transform: translateY(-0.2px) scale(0.998, 1.01);
+  }
+}
+
+@keyframes sideeyeLeftEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  22%,
+  46% {
+    transform: translate(2px, 2px) rotate(1.2deg) scale(1.04, 0.76);
+  }
+
+  72% {
+    transform: translate(0.8px, 0.8px) rotate(0.45deg) scale(1.012, 0.9);
+  }
+}
+
+@keyframes sideeyeRightEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  22%,
+  46% {
+    transform: translate(-2px, 2px) rotate(-1.1deg) scale(1.035, 0.77);
+  }
+
+  72% {
+    transform: translate(-0.8px, 0.8px) rotate(-0.4deg) scale(1.012, 0.9);
+  }
+}
+
+@keyframes sideeyePupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  16% {
+    transform: translate(0, 0);
+  }
+
+  22%,
+  46% {
+    transform: translate(10px, 1.5px);
+  }
+
+  66% {
+    transform: translate(5px, 0.8px);
+  }
+
+  82% {
+    transform: translate(1px, 0.1px);
+  }
+}
+
+@keyframes sideeyeMouth {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    stroke-width: 8.5px;
+  }
+
+  22%,
+  46% {
+    transform: translate(2px, -2px) rotate(5deg) scale(1.1, 0.9);
+    stroke-width: 9.8px;
+  }
+
+  58% {
+    transform: translate(-1px, 1px) rotate(-3deg) scale(0.95, 1.05);
+    stroke-width: 8.2px;
+  }
+
+  70% {
+    transform: translate(0.4px, 0) rotate(1deg) scale(1.01);
+    stroke-width: 8.7px;
+  }
+}
+
+@keyframes sweatBody {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  18% {
+    transform: translate(-3px, 2px) rotate(-0.45deg) scale(1.006, 0.994);
+  }
+
+  34% {
+    transform: translate(2.4px, -1.4px) rotate(0.38deg) scale(0.995, 1.006);
+  }
+
+  58% {
+    transform: translate(-2px, 2.6px) rotate(-0.3deg) scale(1.004, 0.996);
+  }
+
+  78% {
+    transform: translate(1px, -0.4px) rotate(0.12deg) scale(1);
+  }
+}
+
+@keyframes sweatEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  18% {
+    transform: translateY(-0.6px) scale(1.004, 1.01);
+  }
+
+  36% {
+    transform: translateY(1.8px) scale(1.01, 0.955);
+  }
+
+  60% {
+    transform: translateY(0.9px) scale(1.004, 0.98);
+  }
+
+  82% {
+    transform: translateY(-0.2px) scale(1);
+  }
+}
+
+@keyframes sweatLeftEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  28%,
+  44% {
+    transform: translate(0.9px, 1.4px) rotate(0.45deg) scale(1.012, 0.93);
+  }
+
+  68% {
+    transform: translate(0.4px, 0.6px) rotate(0.16deg) scale(1.004, 0.97);
+  }
+}
+
+@keyframes sweatRightEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  28%,
+  44% {
+    transform: translate(-0.9px, 1.4px) rotate(-0.45deg) scale(1.012, 0.93);
+  }
+
+  68% {
+    transform: translate(-0.4px, 0.6px) rotate(-0.16deg) scale(1.004, 0.97);
+  }
+}
+
+@keyframes sweatLowerLid {
+  0%,
+  100% {
+    transform: translateY(46px);
+  }
+
+  18% {
+    transform: translateY(38px);
+  }
+
+  30%,
+  46% {
+    transform: translateY(18px);
+  }
+
+  64% {
+    transform: translateY(30px);
+  }
+
+  84% {
+    transform: translateY(40px);
+  }
+}
+
+@keyframes sweatPupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  14% {
+    transform: translate(-9px, -5px);
+  }
+
+  30% {
+    transform: translate(10px, -6px);
+  }
+
+  46% {
+    transform: translate(10px, -6px);
+  }
+
+  64% {
+    transform: translate(-7px, -3px);
+  }
+
+  84% {
+    transform: translate(2px, -1px);
+  }
+}
+
+@keyframes sweatDropMain {
+  0% {
+    opacity: 0;
+    transform: translate(-2px, -18px) scale(0.68);
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(0, -4px) scale(1.08);
+  }
+
+  54% {
+    opacity: 1;
+    transform: translate(4px, 16px) scale(1.12, 0.94);
+  }
+
+  82% {
+    opacity: 0.35;
+    transform: translate(7px, 30px) scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(8px, 36px) scale(0.66);
+  }
+}
+
+@keyframes sweatDropSmall {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.7);
+  }
+
+  34% {
+    opacity: 0.9;
+    transform: translateY(0) scale(0.95);
+  }
+
+  62% {
+    opacity: 0.8;
+    transform: translateY(8px) scale(0.9);
+  }
+
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.62);
+  }
+}
+
+@keyframes sweatMouth {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    stroke-width: 7px;
+  }
+
+  34% {
+    transform: translate(0.4px, -0.6px) rotate(2deg) scale(1.04, 0.96);
+    stroke-width: 7.4px;
+  }
+
+  68% {
+    transform: translate(-0.4px, 0.4px) rotate(-1.2deg) scale(0.98, 1.04);
+    stroke-width: 6.8px;
+  }
+}
+
+@keyframes cryingBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  18% {
+    transform: translate(-3px, 3px) rotate(-0.55deg) scale(1.012, 0.988);
+  }
+
+  34% {
+    transform: translate(3px, -2px) rotate(0.5deg) scale(0.992, 1.01);
+  }
+
+  52% {
+    transform: translate(-2px, 4px) rotate(-0.35deg) scale(1.008, 0.992);
+  }
+
+  72% {
+    transform: translate(1px, -1px) rotate(0.18deg) scale(1);
+  }
+}
+
+@keyframes cryingEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  22%,
+  44% {
+    transform: translateY(2px) scale(1.01, 0.94);
+  }
+
+  62% {
+    transform: translateY(0.8px) scale(1.004, 0.98);
+  }
+}
+
+@keyframes cryingLeftEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  22%,
+  44% {
+    transform: translate(1px, 1.6px) rotate(0.7deg) scale(1.018, 0.92);
+  }
+
+  62% {
+    transform: translate(0.4px, 0.5px) rotate(0.2deg) scale(1.006, 0.97);
+  }
+}
+
+@keyframes cryingRightEye {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  22%,
+  44% {
+    transform: translate(-1px, 1.6px) rotate(-0.7deg) scale(1.018, 0.92);
+  }
+
+  62% {
+    transform: translate(-0.4px, 0.5px) rotate(-0.2deg) scale(1.006, 0.97);
+  }
+}
+
+@keyframes cryingPupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  18% {
+    transform: translate(0, -4px);
+  }
+
+  34%,
+  48% {
+    transform: translate(-1px, -6px);
+  }
+
+  68% {
+    transform: translate(1px, -3px);
+  }
+}
+
+@keyframes cryingLids {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  22%,
+  44% {
+    transform: translateY(5px) scale(1.06, 0.93);
+  }
+
+  62% {
+    transform: translateY(2px) scale(1.02, 0.97);
+  }
+}
+
+@keyframes cryingTears {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  28%,
+  54% {
+    transform: translateY(2px);
+  }
+
+  78% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes cryingLeftTear {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(0.72);
+    opacity: 0.46;
+  }
+
+  42%,
+  68% {
+    transform: translateY(4px) scaleY(1.04);
+    opacity: 0.92;
+  }
+
+  88% {
+    transform: translateY(7px) scaleY(0.96);
+    opacity: 0.68;
+  }
+}
+
+@keyframes cryingRightTear {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(0.72);
+    opacity: 0.46;
+  }
+
+  42%,
+  68% {
+    transform: translateY(4px) scaleY(1.04);
+    opacity: 0.92;
+  }
+
+  88% {
+    transform: translateY(7px) scaleY(0.96);
+    opacity: 0.68;
+  }
+}
+
+@keyframes cryingTearHighlight {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(0.68);
+    opacity: 0.14;
+  }
+
+  42%,
+  68% {
+    transform: translateY(4px) scaleY(0.98);
+    opacity: 0.56;
+  }
+
+  88% {
+    transform: translateY(7px) scaleY(0.9);
+    opacity: 0.3;
+  }
+}
+
+@keyframes cryingTearBag {
+  0%,
+  100% {
+    transform: translateY(-1px) scale(0.92, 0.86);
+    opacity: 0.82;
+  }
+
+  24%,
+  52% {
+    transform: translateY(2px) scale(1.08, 1.05);
+    opacity: 1;
+  }
+
+  76% {
+    transform: translateY(0) scale(0.98, 0.94);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cryingSplash {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(-5px) scale(0.75);
+  }
+
+  36% {
+    opacity: 0.8;
+    transform: translateY(2px) scale(1.08);
+  }
+
+  72% {
+    opacity: 0.42;
+    transform: translateY(5px) scale(0.86);
+  }
+}
+
+@keyframes cryingMouth {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    stroke-width: 8px;
+  }
+
+  24%,
+  52% {
+    transform: translateY(1px) rotate(-1.2deg) scale(1.04, 0.94);
+    stroke-width: 8.8px;
+  }
+
+  76% {
+    transform: translateY(-0.4px) rotate(0.8deg) scale(0.98, 1.04);
+    stroke-width: 7.6px;
+  }
+}
+
+@keyframes starryBody {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  28% {
+    transform: translateY(4px) scale(0.98);
+  }
+
+  46% {
+    transform: translateY(-8px) scale(1.05);
+  }
+
+  72% {
+    transform: translateY(2px) scale(0.992);
+  }
+}
+
+@keyframes starryEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  28% {
+    transform: translateY(2px) scale(0.99, 0.985);
+  }
+
+  46% {
+    transform: translateY(-3px) scale(1.015, 1.02);
+  }
+
+  72% {
+    transform: translateY(0.5px) scale(0.996, 0.994);
+  }
+}
+
+@keyframes starryLeftEye {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  28% {
+    transform: rotate(0.8deg) scale(0.99);
+  }
+
+  46% {
+    transform: rotate(-1.4deg) scale(1.018);
+  }
+
+  72% {
+    transform: rotate(0.35deg) scale(0.996);
+  }
+}
+
+@keyframes starryRightEye {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  28% {
+    transform: rotate(-0.8deg) scale(0.99);
+  }
+
+  46% {
+    transform: rotate(1.4deg) scale(1.018);
+  }
+
+  72% {
+    transform: rotate(-0.35deg) scale(0.996);
+  }
+}
+
+@keyframes starryLeftStar {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(0.72);
+    opacity: 0.78;
+  }
+
+  18% {
+    transform: rotate(-10deg) scale(0.45);
+    opacity: 0.64;
+  }
+
+  42% {
+    transform: rotate(16deg) scale(1.48);
+    opacity: 1;
+  }
+
+  62% {
+    transform: rotate(-7deg) scale(0.9);
+    opacity: 0.88;
+  }
+}
+
+@keyframes starryRightStar {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(0.72);
+    opacity: 0.78;
+  }
+
+  18% {
+    transform: rotate(10deg) scale(0.45);
+    opacity: 0.64;
+  }
+
+  46% {
+    transform: rotate(-16deg) scale(1.44);
+    opacity: 1;
+  }
+
+  66% {
+    transform: rotate(7deg) scale(0.9);
+    opacity: 0.88;
+  }
+}
+
+@keyframes starryMouth {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  28% {
+    transform: translateY(2px) scale(0.82, 0.82);
+  }
+
+  46% {
+    transform: translateY(-2px) scale(1.2, 1.16);
+  }
+
+  72% {
+    transform: translateY(1px) scale(0.96, 0.94);
+  }
+}
+
+@keyframes stareBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  42% {
+    transform: translateY(2px) rotate(-0.25deg) scale(1.006, 0.996);
+  }
+
+  72% {
+    transform: translateY(-1px) rotate(0.18deg) scale(0.998, 1.002);
+  }
+}
+
+@keyframes stareEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  42% {
+    transform: translateY(2px) scale(1.006, 0.982);
+  }
+
+  72% {
+    transform: translateY(-0.5px) scale(0.998, 1.006);
+  }
+}
+
+@keyframes stareLeftEye {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  42% {
+    transform: rotate(-0.8deg) scale(1.006, 0.986);
+  }
+
+  72% {
+    transform: rotate(0.3deg) scale(0.998, 1.004);
+  }
+}
+
+@keyframes stareRightEye {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  42% {
+    transform: rotate(0.8deg) scale(1.006, 0.986);
+  }
+
+  72% {
+    transform: rotate(-0.3deg) scale(0.998, 1.004);
+  }
+}
+
+@keyframes starePupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  34%,
+  56% {
+    transform: translate(0, 2px);
+  }
+
+  78% {
+    transform: translate(0, -0.8px);
+  }
+}
+
+@keyframes stareLeftPupil {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  18% {
+    transform: translate(-3px, -1px) rotate(-10deg) scale(0.98);
+  }
+
+  34%,
+  56% {
+    transform: translate(10px, 2px) rotate(14deg) scale(1.05);
+  }
+
+  78% {
+    transform: translate(2px, -1px) rotate(-5deg) scale(0.99);
+  }
+}
+
+@keyframes stareRightPupil {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  18% {
+    transform: translate(3px, -1px) rotate(10deg) scale(0.98);
+  }
+
+  34%,
+  56% {
+    transform: translate(-10px, 2px) rotate(-14deg) scale(1.05);
+  }
+
+  78% {
+    transform: translate(-2px, -1px) rotate(5deg) scale(0.99);
+  }
+}
+
+@keyframes dazedBody {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  42% {
+    transform: translateY(1px) rotate(-0.18deg) scale(1.002);
+  }
+
+  72% {
+    transform: translateY(-0.5px) rotate(0.12deg) scale(0.999);
+  }
+}
+
+@keyframes dazedEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  42% {
+    transform: translateY(2px) scale(1.006, 0.965);
+  }
+
+  72% {
+    transform: translateY(0.5px) scale(0.998, 1.006);
+  }
+}
+
+@keyframes dazedPupilsLook {
+  0%,
+  18%,
+  100% {
+    transform: translateX(0);
+  }
+
+  34%,
+  45% {
+    transform: translateX(-16px);
+  }
+
+  62% {
+    transform: translateX(0);
+  }
+
+  78%,
+  88% {
+    transform: translateX(16px);
+  }
+}
+
+@keyframes angryEyes {
+  0% {
+    transform: translateY(4px) scale(0.98, 1.06);
+  }
+
+  20% {
+    transform: translateY(2px) scale(1.02, 0.96);
+  }
+
+  34% {
+    transform: translateY(1.4px) scale(1.01, 0.978);
+  }
+
+  54% {
+    transform: translateY(0.4px) scale(1.004, 0.988);
+  }
+
+  78% {
+    transform: translateY(-0.3px) scale(0.999, 1.002);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes angryPupils {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  45% {
+    transform: translateY(1px);
+  }
+
+  70% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes angryLeftPupil {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  24% {
+    transform: translate(-3px, 1.2px);
+  }
+
+  46% {
+    transform: translate(-1.2px, -0.6px);
+  }
+
+  66% {
+    transform: translate(-3.6px, 0.7px);
+  }
+
+  84% {
+    transform: translate(-0.6px, 0);
+  }
+}
+
+@keyframes angryRightPupil {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  24% {
+    transform: translate(3px, 1.2px);
+  }
+
+  46% {
+    transform: translate(1.2px, -0.6px);
+  }
+
+  66% {
+    transform: translate(3.6px, 0.7px);
+  }
+
+  84% {
+    transform: translate(0.6px, 0);
+  }
+}
+
+@keyframes angryMouth {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    stroke-width: 12px;
+  }
+
+  28% {
+    transform: translateY(1px) scale(1.05, 0.94);
+    stroke-width: 13px;
+  }
+
+  52% {
+    transform: translateY(-0.6px) scale(0.97, 1.04);
+    stroke-width: 12.4px;
+  }
+
+  76% {
+    transform: translateY(0.4px) scale(1.02, 0.98);
+    stroke-width: 12.7px;
+  }
+}
+
+@keyframes sleepyEyes {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  42% {
+    transform: translateY(2px) scale(1.004, 0.985);
+  }
+
+  54% {
+    transform: translateY(4px) scale(1.006, 0.975);
+  }
+
+  70% {
+    transform: translateY(0) scale(0.998, 1.01);
+  }
+}
+
+@keyframes sleepyPupils {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  38% {
+    transform: translate(-3px, 8px);
+  }
+
+  56% {
+    transform: translate(2px, 11px);
+  }
+
+  72% {
+    transform: translate(0, 3px);
+  }
+}
+
+@keyframes sleepyLids {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  46% {
+    transform: translateY(2px);
+  }
+
+  60% {
+    transform: translateY(3px);
+  }
+
+  74% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sleepyMouth {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  46% {
+    transform: translateY(1px) scale(1.12, 0.9);
+  }
+
+  62% {
+    transform: translateY(-1px) scale(0.9, 1.08);
+  }
+}
+
+@keyframes sleepZPop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 7px) scale(0.72);
+  }
+
+  18% {
+    opacity: 0;
+    transform: translate(0, 7px) scale(0.72);
+  }
+
+  32% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  56% {
+    opacity: 1;
+    transform: translate(2px, -3px) scale(1.04);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(8px, -15px) scale(0.88);
+  }
+}
+
+@keyframes nervousMouth {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  24% {
+    transform: translate(-1px, -5px) scale(1.08, 0.84);
+  }
+
+  48% {
+    transform: translate(1px, 4px) scale(0.9, 1.2);
+  }
+
+  72% {
+    transform: translate(-1px, -2px) scale(1.05, 0.92);
+  }
+}
+
+@keyframes crumbFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.7);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  56% {
+    opacity: 0.9;
+    transform: translate(calc(var(--scatter-x) * 0.72), var(--scatter-y)) rotate(120deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--scatter-x), calc(var(--scatter-y) + 8px)) rotate(210deg) scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

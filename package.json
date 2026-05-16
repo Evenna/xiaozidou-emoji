@@ -1,0 +1,19 @@
+{
+  "name": "emoji",
+  "version": "1.0.0",
+  "description": "「小紫豆」是一只黑色背景上的呆萌大眼表情，视觉关键词是纯白大眼、黑色椭圆瞳孔、橙色小嘴和轻微弹性的灵动动作。",
+  "main": "script.js",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render:stifled": "remotion render src/index.jsx StifledLaugh out/stifled-laugh.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.462",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "remotion": "^4.0.462"
+  }
+}

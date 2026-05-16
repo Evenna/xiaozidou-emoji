@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小紫豆表情</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="scene" aria-label="小紫豆表情动画">
+      <div class="emoji" role="img" aria-label="小紫豆表情">
+        <svg class="face" viewBox="0 0 512 1024" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="soften" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="0.45" />
+            </filter>
+
+            <radialGradient id="eyeGlow" cx="44%" cy="38%" r="68%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </radialGradient>
+
+            <radialGradient id="pupilGlow" cx="42%" cy="34%" r="70%">
+              <stop offset="0%" stop-color="#1d1a1a" />
+              <stop offset="100%" stop-color="#0d0b0b" />
+            </radialGradient>
+
+            <path
+              id="leftEyeShape"
+              d="M71 496C73 445 88 410 117 390C147 370 201 385 225 414C252 446 255 513 230 550C205 589 135 588 101 566C78 551 68 531 71 496Z"
+            />
+            <path
+              id="rightEyeShape"
+              d="M296 416C324 388 373 387 407 416C441 446 454 500 432 535C409 573 342 566 309 548C278 531 271 465 296 416Z"
+            />
+            <path
+              id="dazedLeftEyeShape"
+              d="M18 176C62 166 118 157 199 151C194 190 169 228 123 248C73 270 33 235 18 176Z"
+            />
+            <path
+              id="dazedRightEyeShape"
+              d="M318 131C357 133 400 138 448 146C432 201 389 248 342 258C301 266 271 242 257 206C245 176 250 147 263 126C279 124 297 126 318 131Z"
+            />
+
+            <clipPath id="leftEyeClip">
+              <use href="#leftEyeShape" />
+            </clipPath>
+            <clipPath id="rightEyeClip">
+              <use href="#rightEyeShape" />
+            </clipPath>
+            <clipPath id="dazedLeftEyeClip">
+              <use href="#dazedLeftEyeShape" />
+            </clipPath>
+            <clipPath id="dazedRightEyeClip">
+              <use href="#dazedRightEyeShape" />
+            </clipPath>
+            <mask id="pupilsMask" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="1024">
+              <rect width="512" height="1024" fill="black" />
+              <use href="#leftEyeShape" fill="white" />
+              <use href="#rightEyeShape" fill="white" />
+            </mask>
+          </defs>
+
+          <g class="float-layer">
+            <g class="eyes">
+              <use class="eye eye-left" href="#leftEyeShape" filter="url(#soften)" fill="url(#eyeGlow)" />
+              <use class="eye eye-right" href="#rightEyeShape" filter="url(#soften)" fill="url(#eyeGlow)" />
+
+              <g class="pupils" mask="url(#pupilsMask)">
+                <ellipse class="pupil pupil-left" cx="114" cy="493" rx="23" ry="37" fill="url(#pupilGlow)" />
+                <ellipse class="pupil pupil-right" cx="306" cy="484" rx="19" ry="34" fill="url(#pupilGlow)" />
+              </g>
+
+              <g class="lids" aria-hidden="true">
+                <rect class="lid lid-top lid-left-top" x="62" y="374" width="196" height="129" clip-path="url(#leftEyeClip)" />
+                <rect class="lid lid-bottom lid-left-bottom" x="62" y="497" width="196" height="104" clip-path="url(#leftEyeClip)" />
+                <rect class="lid lid-top lid-right-top" x="270" y="392" width="190" height="101" clip-path="url(#rightEyeClip)" />
+                <rect class="lid lid-bottom lid-right-bottom" x="270" y="486" width="190" height="91" clip-path="url(#rightEyeClip)" />
+              </g>
+
+              <path
+                class="blink blink-left"
+                d="M88 495C125 468 190 469 230 502"
+                fill="none"
+                stroke="#221a18"
+                stroke-width="11"
+                stroke-linecap="round"
+                opacity="0"
+              />
+              <path
+                class="blink blink-right"
+                d="M293 486C327 461 392 464 426 493"
+                fill="none"
+                stroke="#221a18"
+                stroke-width="10"
+                stroke-linecap="round"
+                opacity="0"
+              />
+            </g>
+
+            <g class="happy-eyes" aria-hidden="true">
+              <ellipse class="reference-eye reference-eye-left" cx="153" cy="153" rx="89" ry="92" fill="#ffffff" filter="url(#soften)" />
+              <ellipse class="reference-eye reference-eye-right" cx="315" cy="153" rx="95" ry="92" fill="#ffffff" filter="url(#soften)" />
+              <g class="reference-pupils">
+                <circle class="reference-pupil" cx="156" cy="153" r="27" fill="#0b0b0b" filter="url(#soften)" />
+                <circle class="reference-pupil" cx="322" cy="153" r="27" fill="#0b0b0b" filter="url(#soften)" />
+              </g>
+            </g>
+
+            <path
+              class="mouth mouth-cute"
+              d="M249 593C250 610 259 619 275 618"
+              fill="none"
+              stroke="#ff7534"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <g class="mouth mouth-happy" fill="none" stroke="#ff7534" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#soften)">
+              <path class="mouth-left" d="M201 275C219 286 219 316 201 327" />
+              <path class="mouth-center" d="M215 296H285" />
+              <path class="mouth-right" d="M268 275C250 286 250 316 268 327" />
+            </g>
+            <g class="food-crumbs" aria-hidden="true">
+              <circle class="crumb crumb-left-a" cx="186" cy="289" r="3.8" fill="#ff7534" />
+              <circle class="crumb crumb-left-tiny" cx="198" cy="298" r="1.8" fill="#ffffff" />
+              <circle class="crumb crumb-center-tiny" cx="236" cy="286" r="1.4" fill="#ff7534" />
+              <circle class="crumb crumb-right-a" cx="286" cy="289" r="3.4" fill="#ff7534" />
+              <circle class="crumb crumb-right-tiny" cx="274" cy="300" r="2.1" fill="#ffffff" />
+            </g>
+
+            <g class="sleepy-face" aria-hidden="true">
+              <g class="sleepy-eyes">
+                <path class="sleepy-eye sleepy-eye-left" d="M92 218C92 153 129 101 184 99C238 98 279 148 278 214C277 275 236 304 177 302C119 300 91 268 92 218Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="sleepy-eye sleepy-eye-right" d="M289 226C289 181 319 147 361 149C407 151 438 190 433 235C428 278 390 300 345 296C307 292 288 262 289 226Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="sleepy-lid sleepy-lid-left" d="M140 222C160 232 202 233 222 225" fill="none" stroke="#0b0b0b" stroke-width="10" stroke-linecap="round" />
+                <path class="sleepy-lid sleepy-lid-right" d="M320 234C336 243 366 244 383 237" fill="none" stroke="#0b0b0b" stroke-width="8.5" stroke-linecap="round" />
+              </g>
+              <rect class="mouth mouth-sleepy" x="235" y="310" width="14" height="6" rx="3" fill="#ff7534" filter="url(#soften)" />
+              <g class="sleep-bubbles">
+                <path class="sleep-z sleep-z-small" d="M379 112H392L379 126H394" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="sleep-z sleep-z-mid" d="M401 83H420L401 103H423" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="sleep-z sleep-z-big" d="M435 48H465L437 80H469" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <g class="angry-face" aria-hidden="true">
+              <g class="angry-eyes">
+                <path class="angry-eye angry-eye-left" d="M58 133L223 181C225 240 184 278 121 271C63 264 24 223 26 166C27 150 36 137 58 133Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="angry-eye angry-eye-right" d="M408 133L244 181C241 241 282 278 346 271C404 265 442 223 440 166C439 150 430 137 408 133Z" fill="#ffffff" filter="url(#soften)" />
+                <ellipse class="angry-pupil angry-pupil-left" cx="178" cy="190" rx="27" ry="40" fill="#0b0b0b" filter="url(#soften)" />
+                <ellipse class="angry-pupil angry-pupil-right" cx="288" cy="190" rx="27" ry="40" fill="#0b0b0b" filter="url(#soften)" />
+              </g>
+              <path class="mouth mouth-angry" d="M210 293C230 287 252 291 264 303" fill="none" stroke="#ff7534" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" filter="url(#soften)" />
+            </g>
+
+            <g class="smirk-face" aria-hidden="true">
+              <g class="smirk-eyes">
+                <path class="smirk-eye smirk-eye-left" d="M18 226C32 160 94 126 156 127C199 128 228 169 216 226Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="smirk-eye smirk-eye-right" d="M255 226C267 160 329 126 390 128C434 130 459 169 466 226Z" fill="#ffffff" filter="url(#soften)" />
+                <g class="smirk-pupils">
+                  <circle class="smirk-pupil smirk-pupil-left" cx="139" cy="215" r="35" fill="#000000" filter="url(#soften)" />
+                  <circle class="smirk-pupil smirk-pupil-right" cx="387" cy="215" r="31" fill="#000000" filter="url(#soften)" />
+                </g>
+              </g>
+            </g>
+
+            <g class="worried-face" aria-hidden="true">
+              <g class="worried-eyes">
+                <path class="worried-eye worried-eye-left" d="M82 153C83 95 111 50 151 49C195 48 226 96 224 156C222 215 194 249 150 247C105 245 80 211 82 153Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="worried-eye worried-eye-right" d="M258 154C260 100 285 59 322 57C362 56 388 101 387 156C386 211 360 242 320 241C281 240 256 207 258 154Z" fill="#ffffff" filter="url(#soften)" />
+                <g class="worried-pupils">
+                  <ellipse class="worried-pupil worried-pupil-left" cx="164" cy="153" rx="15" ry="28" fill="#000000" filter="url(#soften)" />
+                  <ellipse class="worried-pupil worried-pupil-right" cx="306" cy="154" rx="14" ry="26" fill="#000000" filter="url(#soften)" />
+                </g>
+              </g>
+              <path class="mouth mouth-worried" d="M178 292C193 274 210 274 225 292C240 310 256 310 271 292C286 274 303 274 318 292" fill="none" stroke="#ff7534" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" filter="url(#soften)" />
+            </g>
+
+            <g class="sideeye-face" aria-hidden="true">
+              <path class="sideeye-brow" d="M118 78C136 91 163 98 186 95" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" filter="url(#soften)" />
+              <g class="sideeye-eyes">
+                <path class="sideeye-eye sideeye-eye-left" d="M43 137C75 131 134 132 204 139C211 197 181 232 125 235C72 237 39 200 43 137Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="sideeye-eye sideeye-eye-right" d="M232 138C270 132 337 132 403 140C409 194 378 228 326 230C273 232 234 198 232 138Z" fill="#ffffff" filter="url(#soften)" />
+                <g class="sideeye-pupils">
+                  <ellipse class="sideeye-pupil sideeye-pupil-left" cx="157" cy="162" rx="18" ry="43" fill="#000000" filter="url(#soften)" />
+                  <ellipse class="sideeye-pupil sideeye-pupil-right" cx="354" cy="161" rx="17" ry="40" fill="#000000" filter="url(#soften)" />
+                </g>
+              </g>
+              <path class="mouth mouth-sideeye" d="M247 268C256 278 263 286 263 294C257 299 249 302 241 305" fill="none" stroke="#ff7534" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" filter="url(#soften)" />
+            </g>
+
+            <g class="sweat-face" aria-hidden="true">
+              <g class="sweat-eyes">
+                <path class="sweat-eye sweat-eye-left" d="M101 85C92 94 84 109 80 128C75 151 76 174 86 191C100 213 123 226 148 227C174 228 199 211 216 185C232 160 236 135 225 112C218 96 207 84 194 78C183 93 167 101 145 101C125 101 111 94 101 85Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="sweat-eye sweat-eye-right" d="M291 75C274 92 261 112 257 133C252 158 263 184 281 197C291 204 296 193 306 187C320 179 337 177 353 181C370 185 379 199 387 199C400 180 407 159 405 137C403 118 398 101 393 93C385 93 373 99 358 101C336 103 313 95 291 75Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="sweat-eye-line sweat-eye-line-left" d="M96 79C105 92 119 98 139 98C165 98 187 88 204 59" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="sweat-eye-line sweat-eye-line-right" d="M271 215C287 198 304 185 325 180C352 174 377 188 393 209" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="sweat-pupils">
+                  <ellipse class="sweat-pupil sweat-pupil-left" cx="166" cy="163" rx="20" ry="27" fill="#000000" filter="url(#soften)" />
+                  <ellipse class="sweat-pupil sweat-pupil-right" cx="312" cy="163" rx="19" ry="25" fill="#000000" filter="url(#soften)" />
+                </g>
+                <path class="sweat-lid sweat-lid-left" d="M77 160C91 203 119 226 149 227C179 228 204 207 224 178L224 246H77Z" fill="#000000" />
+                <path class="sweat-lid sweat-lid-right" d="M257 155C267 184 284 204 302 190C321 177 351 177 387 199L387 244H257Z" fill="#000000" />
+              </g>
+              <path class="sweat-drop sweat-drop-main" d="M392 61C409 88 416 109 408 124C401 137 384 137 376 124C369 110 375 91 392 61Z" fill="#7bdcff" filter="url(#soften)" />
+              <path class="mouth mouth-sweat" d="M220 296C231 286 248 281 260 286" fill="none" stroke="#ff7534" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" filter="url(#soften)" />
+            </g>
+
+            <g class="crying-face" aria-hidden="true">
+              <g class="crying-eyes">
+                <path class="crying-eye crying-eye-left" d="M104 64C119 70 136 75 157 73C169 72 178 62 188 63C202 66 218 91 223 118C229 147 222 171 209 183C199 190 194 178 178 175C157 172 134 177 114 184C95 191 79 194 68 174C56 151 53 124 61 101C67 82 82 67 91 62C96 60 101 63 104 64Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="crying-eye crying-eye-right" d="M287 70C276 82 267 99 263 119C259 142 264 166 281 186C290 194 287 181 296 176C312 169 335 167 352 165C371 164 386 180 404 177C415 175 417 161 418 151C419 133 405 95 390 78C379 67 376 84 361 87C343 90 324 88 310 83C301 79 296 67 287 70Z" fill="#ffffff" filter="url(#soften)" />
+                <g class="crying-pupils">
+                  <ellipse class="crying-pupil crying-pupil-left" cx="191" cy="141" rx="19" ry="36" fill="#000000" filter="url(#soften)" />
+                  <ellipse class="crying-pupil crying-pupil-right" cx="275" cy="141" rx="19" ry="36" fill="#000000" filter="url(#soften)" />
+                </g>
+              </g>
+              <g class="crying-tears">
+                <path class="crying-tear crying-tear-left" d="M84 176C92 179 104 181 113 179C108 184 97 187 88 184C83 182 82 179 84 176C88 180 93 183 96 185C91 226 91 286 97 345" fill="none" stroke="#17dfff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soften)" />
+                <path class="crying-tear crying-tear-right" d="M354 167C365 165 379 167 388 173C381 178 369 179 360 176C355 174 353 171 354 167C361 171 367 176 371 180C377 223 377 286 371 345" fill="none" stroke="#17dfff" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soften)" />
+                <path class="crying-tear-highlight crying-tear-highlight-left" d="M96 189C91 231 92 295 96 337" fill="none" stroke="#bff9ff" stroke-width="1.7" stroke-linecap="round" opacity="0.62" />
+                <path class="crying-tear-highlight crying-tear-highlight-right" d="M371 184C376 228 375 295 371 337" fill="none" stroke="#bff9ff" stroke-width="1.7" stroke-linecap="round" opacity="0.62" />
+              </g>
+              <path class="mouth mouth-crying" d="M178 282C196 272 214 272 233 282C252 272 270 272 288 282" fill="none" stroke="#ff7534" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none" filter="url(#soften)" />
+            </g>
+
+            <g class="starry-face" aria-hidden="true">
+              <g class="starry-eyes">
+                <path class="starry-eye starry-eye-left" d="M43 152C43 91 79 51 130 54C180 57 217 105 215 164C213 221 176 253 121 251C71 249 43 213 43 152Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="starry-eye starry-eye-right" d="M265 154C265 100 298 65 342 67C388 69 420 111 417 164C414 212 382 241 334 239C291 237 265 203 265 154Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="starry-star starry-star-left" d="M130 100C138 126 148 137 177 144C148 152 138 164 130 193C122 164 111 152 83 144C111 136 122 126 130 100Z" fill="#ff7433" filter="url(#soften)" />
+                <path class="starry-star starry-star-right" d="M342 105C349 129 359 139 385 146C359 153 349 164 342 190C335 164 325 153 299 146C325 139 335 129 342 105Z" fill="#ff7433" filter="url(#soften)" />
+              </g>
+              <circle class="mouth mouth-starry" cx="233" cy="289" r="16" fill="#ff7433" filter="url(#soften)" />
+            </g>
+
+            <g class="stare-face" aria-hidden="true">
+              <g class="stare-eyes">
+                <path class="stare-eye stare-eye-left" d="M27 176C27 104 75 52 142 49C204 46 248 94 259 165C270 235 234 291 168 303C103 315 42 271 30 213C27 200 26 188 27 176Z" fill="#ffffff" filter="url(#soften)" />
+                <path class="stare-eye stare-eye-right" d="M272 177C277 109 330 65 397 71C459 77 501 128 497 194C494 253 447 303 383 303C319 303 268 250 272 177Z" fill="#ffffff" filter="url(#soften)" />
+                <g class="stare-pupils">
+                  <path class="stare-pupil stare-pupil-left" d="M148 274C144 242 161 218 195 216C222 214 237 231 237 260C222 282 200 296 171 298C160 296 152 288 148 274Z" fill="#000000" filter="url(#soften)" />
+                  <path class="stare-pupil stare-pupil-right" d="M316 260C316 231 334 213 363 214C392 216 409 237 407 267C402 288 385 299 361 298C339 294 324 281 316 260Z" fill="#000000" filter="url(#soften)" />
+                </g>
+              </g>
+            </g>
+
+            <g class="dazed-face" aria-hidden="true">
+              <g class="dazed-eyes">
+                <use class="dazed-eye dazed-eye-left" href="#dazedLeftEyeShape" fill="#ffffff" filter="url(#soften)" />
+                <use class="dazed-eye dazed-eye-right" href="#dazedRightEyeShape" fill="#ffffff" filter="url(#soften)" />
+                <g class="dazed-pupils">
+                  <circle class="dazed-pupil dazed-pupil-left" cx="154" cy="135" r="42" fill="#000000" />
+                  <circle class="dazed-pupil dazed-pupil-right" cx="336" cy="132" r="39" fill="#000000" />
+                </g>
+              </g>
+            </g>
+
+          </g>
+        </svg>
+      </div>
+    </main>
+  </body>
+</html>
